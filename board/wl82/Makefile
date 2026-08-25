@@ -133,6 +133,9 @@ DEFINES := \
 DEFINES += $(EXT_CFLAGS) # 额外的一些定义
 
 # 头文件搜索路径
+# 用户新增：下面两项为本工程 BLE 透传新增的头文件路径 ——
+#   ① -I...demo_edr/ble          ：本工程私有目录，内含拷贝版 le_trans_data.c/h 与 ble_ctrl.c/h
+#   ② -I...apps/common/ble/include：官方 BLE 公共头目录（拷贝版 le_trans_data.c 依赖官方头文件）
 INCLUDES := \
 	-I../../../../../include_lib/c++ \
 	-I../../../../../include_lib/c++/include \
@@ -156,11 +159,13 @@ INCLUDES := \
 	-I../../../../../include_lib/media/cpu/wl82 \
 	-I../../../../../apps \
 	-I../../../../../apps/demo/demo_edr/include \
+	-I../../../../../apps/demo/demo_edr/ble \
 	-I../../../../../apps/demo/demo_edr/Inf \
 	-I../../../../../apps/demo/demo_edr/APP \
 	-I../../../../../apps/common \
 	-I../../../../../apps/common/include \
 	-I../../../../../apps/common/config/include \
+	-I../../../../../apps/common/ble/include \
 	-I../../../../../include_lib/btstack \
 	-I../../../../../include_lib/net \
 	-I../../../../../include_lib/net/lwip_2_1_3/lwip/src/include \
@@ -170,6 +175,11 @@ INCLUDES := \
 
 
 # 需要编译的 .c 文件
+# 用户新增：BLE透传与自定义协议源文件 ——
+#   demo_edr/ble/le_trans_data.c ：拷贝版官方 GATT 透传模块（AE30 服务表 + bt_ble_init）
+#   demo_edr/ble/ble_ctrl.c       ：BLE 收包/状态回调注册（供 BT_STATUS_INIT_OK 调用）
+#   demo_edr/APP/self_protocol.c  ：帧头、长度、CRC、半包和粘包解析
+#   demo_edr/APP/self_protocol_cmd.c：开关机、模式命令执行与应答
 c_SRC_FILES := \
 	../../../../../apps/common/audio_music/audio_config.c \
 	../../../../../apps/common/config/bt_profile_config.c \
@@ -197,10 +207,14 @@ c_SRC_FILES := \
 	../../../../../apps/demo/demo_edr/bt_emitter.c \
 	../../../../../apps/demo/demo_edr/bt_music.c \
 	../../../../../apps/demo/demo_edr/spp_trans_data.c \
+	../../../../../apps/demo/demo_edr/ble/le_trans_data.c \
+	../../../../../apps/demo/demo_edr/ble/ble_ctrl.c \
 	../../../../../apps/demo/demo_edr/Inf/key.c \
 	../../../../../apps/demo/demo_edr/Inf/led.c \
 	../../../../../apps/demo/demo_edr/Inf/hardware.c \
 	../../../../../apps/demo/demo_edr/APP/App_mode.c \
+	../../../../../apps/demo/demo_edr/APP/self_protocol.c \
+	../../../../../apps/demo/demo_edr/APP/self_protocol_cmd.c \
 	../../../../../apps/demo/demo_edr/mp3_play.c \
 	../../../../../cpu/wl82/debug.c \
 	../../../../../cpu/wl82/iic.c \
@@ -246,6 +260,8 @@ cxx_SRC_FILES :=
 
 
 # 链接参数
+# 用户新增：库列表 --start-group 内追加了 cpu/wl82/liba/lib_ccm_aes.a ——
+#   BLE AES/CCM 加密库，提供 aes128_start_enc / ccm_memory_v2（BLE 安全配对必需，与官方 demo_ble 一致）
 LFLAGS := \
 	--plugin-opt=-pi32v2-always-use-itblock=false \
 	--plugin-opt=-enable-ipra=true \
@@ -288,6 +304,7 @@ LFLAGS := \
 	../../../../../cpu/wl82/liba/btctrler.a \
 	../../../../../cpu/wl82/liba/btstack.a \
 	../../../../../cpu/wl82/liba/crypto_toolbox_Osize.a \
+	../../../../../cpu/wl82/liba/lib_ccm_aes.a \
 	../../../../../cpu/wl82/liba/audio_server.a \
 	../../../../../cpu/wl82/liba/lib_m4a_dec_seek.a \
 	../../../../../cpu/wl82/liba/libdns.a \

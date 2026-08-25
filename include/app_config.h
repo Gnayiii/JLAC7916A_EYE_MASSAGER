@@ -87,7 +87,9 @@
 
 #define CONFIG_POWER_ON_ENABLE_BT                 1     //开机自动打开经典蓝牙
 #define TCFG_USER_BT_CLASSIC_ENABLE               1     //经典蓝牙功能
-#define TCFG_USER_BLE_ENABLE                      0     //BLE功能使能
+#define TCFG_USER_BLE_ENABLE                      1     //BLE总开关：=1编译并启动BLE协议栈，=0回到纯经典蓝牙
+#define TRANS_DATA_EN                             1     //BLE跑哪个demo：=1选"ble透传"demo（→TCFG_BLE_DEMO_SELECT=6，编译AE30透传模块）
+#define TCFG_BLE_SECURITY_EN                      1     //BLE连接安全：=1要求配对且链路AES/CCM加密，=0免配对明文透传
 #define TCFG_USER_EMITTER_ENABLE                  0     //蓝牙发射功能
 #ifdef CONFIG_LOW_POWER_ENABLE
 #define TCFG_BT_SNIFF_ENABLE                      1

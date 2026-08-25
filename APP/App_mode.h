@@ -24,17 +24,28 @@ typedef enum
     MODE_NONE,
 } MODE_TYPE;
 
-extern LED_MODE led_mode;
-extern MODE_TYPE mode_type;
-extern uint8_t start_flag;
-extern uint8_t mp3_flag;
+/* 蓝牙协议和其他控制入口共用的业务执行结果。 */
+typedef enum
+{
+    APP_CONTROL_OK = 0,
+    APP_CONTROL_ERROR_PARAMETER = -1,
+    APP_CONTROL_ERROR_STATE = -2,
+} APP_CONTROL_RESULT;
+
+extern volatile LED_MODE led_mode;
+extern volatile MODE_TYPE mode_type;
+extern volatile uint8_t start_flag;
+extern volatile uint8_t mp3_flag;
+extern volatile uint8_t hw_on;   // 执行器可能处于开启状态（运行模式分派后=1，关机清理后=0）
 
 void Mode_Init(void);
 void Set_LED_mode(LED_MODE mode);
 void LED_switch(void);
 void MP3_switch(void);
-void Comfort_mode(void);
 void Mode_switch(void);
-void Simulate_Long_Press(void);  // 模拟长按事件（用于蓝牙控制）
+
+/* 线程安全的业务接口，协议层不要直接修改状态变量。 */
+int App_Set_Power(uint8_t power);
+int App_Set_Mode(MODE_TYPE mode);
 
 #endif

@@ -5,7 +5,8 @@
 #include "system/timer.h"
 #include "system/sys_time.h"
 #include "string.h"
-#include "APP/App_mode.h"  // 添加模式控制头文件
+#include "self_protocol.h"      // 自定义协议帧解析
+#include "self_protocol_cmd.h"  // 按摩器命令处理
 
 /// \cond DO_NOT_DOCUMENT
 #if 1
@@ -44,6 +45,8 @@ int rfcomm_send_cretits_by_profile(u16 rfcomm_cid, u16 credit, u8 auto_flag);
 static struct spp_operation_t *spp_api = NULL;
 static u8 spp_state;
 static u16 spp_channel;
+static self_protocol_ctx_t spp_protocol_ctx;       /* SPP独立接收缓存 */
+static self_protocol_cmd_ctx_t spp_cmd_ctx;        /* SPP应答发送上下文 */
 /// \endcond
 
 /* ----------------------------------------------------------------------------*/
@@ -64,6 +67,13 @@ int transport_spp_send_data(u8 *data, u16 len)
         return spp_api->send_data(NULL, data, len);
     }
     return SPP_USER_ERR_SEND_FAIL;
+}
+
+/* 把协议应答转发到SPP发送接口。 */
+static int spp_protocol_send(void *priv, const u8 *data, u16 len)
+{
+    (void)priv;
+    return transport_spp_send_data((u8 *)data, len);
 }
 
 /* ----------------------------------------------------------------------------*/
@@ -97,10 +107,12 @@ static void transport_spp_state_cbk(u8 state)
     switch (state) {
     case SPP_USER_ST_CONNECT:
         log_info("SPP_USER_ST_CONNECT ~~~\n");
+        self_protocol_init(&spp_protocol_ctx); /* 新连接从空缓存开始 */
         break;
     case SPP_USER_ST_DISCONN:
         log_info("SPP_USER_ST_DISCONN ~~~\n");
         spp_channel = 0;
+        self_protocol_init(&spp_protocol_ctx); /* 丢弃断开前的残留半包 */
         break;
     default:
         break;
@@ -127,46 +139,18 @@ static void transport_spp_send_wakeup(void)
 /* ----------------------------------------------------------------------------*/
 static void transport_spp_recieve_cbk(void *priv, u8 *buf, u16 len)
 {
-    spp_channel = (u16)priv;
-    log_info("spp_api_rx(%d) \n", len);
-    log_info_hexdump(buf, len);
+    spp_channel = (u16)priv;             /* 保存当前连接通道号（官方原有） */
+    log_info("spp_api_rx(%d) \n", len);  /* 打印本次收到字节数（官方原有） */
+    log_info_hexdump(buf, len);          /* 打印收到的原始数据（官方原有） */
 
-    clear_sniff_cnt();
+    clear_sniff_cnt();                   /* 清除蓝牙 sniff 低功耗计数（官方原有） */
 
-    // 处理蓝牙字符串指令
-    if (len > 0 && len < 128) {  // 限制长度防止溢出
-        char cmd_buf[128] = {0};
-        memcpy(cmd_buf, buf, len);
-        cmd_buf[len] = '\0';  // 确保字符串结束
-        
-        // 检查是否是"开机"指令
-        if (strstr(cmd_buf, "开机") != NULL || 
-            strcmp(cmd_buf, "ON") == 0 || 
-            strcmp(cmd_buf, "on") == 0) {
-            if (start_flag == 0) {  // 只在关机状态执行开机
-                Simulate_Long_Press();  // 模拟长按开机
-            }
-            // 发送中文响应
-            const char *response = "开机成功\n";
-            transport_spp_send_data((u8 *)response, strlen(response));
-        }
-        // 检查是否是"关机"指令
-        else if (strstr(cmd_buf, "关机") != NULL || 
-                 strcmp(cmd_buf, "OFF") == 0 || 
-                 strcmp(cmd_buf, "off") == 0) {
-            if (start_flag == 1) {  // 只在开机状态执行关机
-                Simulate_Long_Press();  // 模拟长按关机
-            }
-            // 发送中文响应
-            const char *response = "关机成功\n";
-            transport_spp_send_data((u8 *)response, strlen(response));
-        }
-        // 未识别的指令
-        else {
-            const char *response = "未知指令\n";
-            transport_spp_send_data((u8 *)response, strlen(response));
-        }
-    }
+    /* 输入可以是半包或粘包，完整合法帧才会进入命令处理回调。 */
+    self_protocol_feed(&spp_protocol_ctx,
+                       buf,
+                       len,
+                       self_protocol_cmd_handle,
+                       &spp_cmd_ctx);
 
 #if TEST_SPP_DATA_RATE
     if ((buf[0] == 'A') && (buf[1] == 'F')) {
@@ -231,6 +215,9 @@ void transport_spp_init(void)
     log_info("transport_spp_init\n");
 
     spp_state = 0;
+    self_protocol_init(&spp_protocol_ctx);
+    spp_cmd_ctx.send = spp_protocol_send;
+    spp_cmd_ctx.send_priv = NULL;
     spp_get_operation_table(&spp_api);
     spp_api->regist_recieve_cbk(0, transport_spp_recieve_cbk);
     spp_api->regist_state_cbk(0, transport_spp_state_cbk);
@@ -255,15 +242,6 @@ void transport_spp_disconnect(void)
     }
 }
 
-static void timer_spp_flow_test(void)
-{
-    static u8 sw = 0;
-    if (spp_channel) {
-        sw = !sw;
-        transport_spp_flow_enable(sw);
-    }
-}
-
 /* ----------------------------------------------------------------------------*/
 /**
  * @brief 配置SPP传输接收流控控制参数
@@ -274,9 +252,6 @@ void transport_spp_flow_cfg(void)
 {
 #if SPP_DATA_RECIEVT_FLOW
     rfcomm_change_credits_setting(FLOW_SEND_CREDITS_NUM, FLOW_SEND_CREDITS_TRIGGER_NUM);
-
-    //for test
-    /* sys_timer_add(0,timer_spp_flow_test,2000); */
 #endif
 }
 
@@ -301,4 +276,3 @@ int transport_spp_flow_enable(u8 en)
 
     return ret;
 }
-

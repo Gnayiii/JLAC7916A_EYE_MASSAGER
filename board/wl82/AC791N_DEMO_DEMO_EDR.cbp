@@ -184,6 +184,12 @@
 <Unit filename="../../../../../apps/common/system/version.c"><Option compilerVer="CC"/></Unit>
 <Unit filename="../../../../../apps/common/update/update.c"><Option compilerVer="CC"/></Unit>
 <Unit filename="../../../../../apps/demo/demo_edr/app_main.c"><Option compilerVer="CC"/></Unit>
+<Unit filename="../../../../../apps/demo/demo_edr/APP/App_mode.c"><Option compilerVer="CC"/></Unit>
+<Unit filename="../../../../../apps/demo/demo_edr/APP/App_mode.h" />
+<Unit filename="../../../../../apps/demo/demo_edr/APP/self_protocol.c"><Option compilerVer="CC"/></Unit>
+<Unit filename="../../../../../apps/demo/demo_edr/APP/self_protocol.h" />
+<Unit filename="../../../../../apps/demo/demo_edr/APP/self_protocol_cmd.c"><Option compilerVer="CC"/></Unit>
+<Unit filename="../../../../../apps/demo/demo_edr/APP/self_protocol_cmd.h" />
 <Unit filename="../../../../../apps/demo/demo_edr/board/wl82/board.c"><Option compilerVer="CC"/></Unit>
 <Unit filename="../../../../../apps/demo/demo_edr/bt_decode.c"><Option compilerVer="CC"/></Unit>
 <Unit filename="../../../../../apps/demo/demo_edr/bt_emitter.c"><Option compilerVer="CC"/></Unit>

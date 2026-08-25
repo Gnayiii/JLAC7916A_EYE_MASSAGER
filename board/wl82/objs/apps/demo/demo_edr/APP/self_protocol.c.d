@@ -1,0 +1,21 @@
+objs/apps/demo/demo_edr/APP/self_protocol.c.o: \
+  ../../../../../apps/demo/demo_edr/APP/self_protocol.c \
+  ../../../../../apps/demo/demo_edr/APP/self_protocol.h \
+  ../../../../../include_lib/system/generic\typedef.h \
+  ../../../../../include_lib/driver/cpu/wl82\asm/cpu.h \
+  ../../../../../include_lib/driver/cpu/wl82\asm/WL82.h \
+  ../../../../../include_lib/driver/cpu/wl82\asm/csfr.h \
+  ../../../../../include_lib/driver/cpu/wl82\asm/irq.h \
+  ../../../../../include_lib/driver/cpu/wl82\asm/hwi.h \
+  ../../../../../include_lib/system\generic/typedef.h \
+  ../../../../../include_lib/system\generic/printf.h \
+  ../../../../../include_lib\system/generic/log.h \
+  ../../../../../include_lib/system\generic/errno-base.h \
+  ../../../../../include_lib/c++/include\string.h \
+  ../../../../../include_lib/c++/include\__config \
+  ../../../../../include_lib/newlib/include\strings.h \
+  ../../../../../include_lib/newlib/include\sys/types.h \
+  ../../../../../include_lib/newlib/include\sys/_stdint.h \
+  ../../../../../include_lib/c++/include\stddef.h \
+  ../../../../../include_lib/newlib/include\machine/types.h \
+  ../../../../../include_lib\system/malloc.h

@@ -464,9 +464,23 @@ static void phone_ring_play_start(void)
 
 void bt_ble_module_init(void)
 {
-    bt_function_select_init();
-    bredr_handle_register();
-    btstack_init();
+    bt_function_select_init();   /* 官方原有：配置 EDR/BLE 公共参数（配对/音量/sniff 等） */
+    bredr_handle_register();     /* 官方原有：注册 EDR 各 profile 回调（SPP/电量/设备名等） */
+
+    /*===================== user begin：双模 BLE MAC 设置（用户新增） =====================*/
+    /* 双模下 BLE 需用独立的 MAC 地址，不能与 EDR 相同。
+     * 由 EDR 的 MAC 派生一个 BLE 地址，必须在 btstack_init() 之前下发到控制器。 */
+#if TCFG_USER_BLE_ENABLE       /* 仅使能 BLE 时执行 */
+    u8 tmp_ble_addr[6];                              /* 暂存派生出的 BLE 地址（6 字节） */
+    extern const u8 *bt_get_mac_addr(void);          /* 获取 EDR 的 MAC 地址（库函数） */
+    extern void lib_make_ble_address(u8 *ble_address, u8 *edr_address);  /* 由 EDR 地址派生 BLE 地址（库函数） */
+    extern int le_controller_set_mac(void *addr);    /* 把 BLE 地址下发给 LE 控制器（库函数） */
+    lib_make_ble_address(tmp_ble_addr, (u8 *)bt_get_mac_addr());   /* 1.派生：EDR 地址 → BLE 地址 */
+    le_controller_set_mac((void *)tmp_ble_addr);     /* 2.下发：设置到 LE 控制器 */
+#endif                          /* #if TCFG_USER_BLE_ENABLE 结束 */
+    /*===================== user end =====================*/
+
+    btstack_init();             /* 官方原有：初始化蓝牙协议栈（按 config_stack_modules 起 EDR+LE 栈） */
 }
 
 //打开蓝牙
@@ -609,9 +623,18 @@ static int bt_connction_status_event_handler(struct bt_event *bt)
          */
         log_i("===================BT_STATUS_INIT_OK\n");
 #if SPP_TRANS_DATA_EN
-        extern void transport_spp_init(void);
-        transport_spp_init();
+        extern void transport_spp_init(void);   /* 官方原有：声明 SPP 透传初始化函数 */
+        transport_spp_init();                   /* 官方原有：初始化 SPP 透传 */
 #endif
+        /*===================== user begin：BLE 透传初始化（用户新增） =====================*/
+        /* BLE 与 SPP 并存：先注册收包/状态回调，再初始化 BLE 协议栈并开广播。
+         * 顺序必须如此——回调注册要在 bt_ble_init 之前完成，否则可能漏收早期数据。 */
+#if TCFG_USER_BLE_ENABLE       /* 仅使能 BLE 时执行 */
+        extern void ble_ctrl_init(void);       /* 声明本工程回调注册函数（ble/ble_ctrl.c） */
+        ble_ctrl_init();                       /* 注册 BLE 收包/状态回调（ble_ctrl.c 实现） */
+        bt_ble_init();                         /* 初始化 BLE server（拷贝版 le_trans_data.c），开广播 */
+#endif                          /* #if TCFG_USER_BLE_ENABLE 结束 */
+        /*===================== user end =====================*/
         bt_connection_enable();
         break;
     case BT_STATUS_START_CONNECTED:

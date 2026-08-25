@@ -1,6 +1,8 @@
-objs/apps/common/ble/le_trans_data.c.o: \
-  ../../../../../apps/common/ble/le_trans_data.c \
-  ../../../../../include_lib\system/app_core.h \
+objs/apps/demo/demo_edr/ble/ble_ctrl.c.o: \
+  ../../../../../apps/demo/demo_edr/ble/ble_ctrl.c \
+  ../../../../../include_lib\system/includes.h \
+  ../../../../../include_lib/system/generic/includes.h \
+  ../../../../../include_lib/system/generic/errno-base.h \
   ../../../../../include_lib/system/generic/typedef.h \
   ../../../../../include_lib/driver/cpu/wl82\asm/cpu.h \
   ../../../../../include_lib/driver/cpu/wl82\asm/WL82.h \
@@ -10,7 +12,6 @@ objs/apps/common/ble/le_trans_data.c.o: \
   ../../../../../include_lib/system\generic/typedef.h \
   ../../../../../include_lib/system\generic/printf.h \
   ../../../../../include_lib\system/generic/log.h \
-  ../../../../../include_lib/system\generic/errno-base.h \
   ../../../../../include_lib/c++/include\string.h \
   ../../../../../include_lib/c++/include\__config \
   ../../../../../include_lib/newlib/include\strings.h \
@@ -19,16 +20,13 @@ objs/apps/common/ble/le_trans_data.c.o: \
   ../../../../../include_lib/c++/include\stddef.h \
   ../../../../../include_lib/newlib/include\machine/types.h \
   ../../../../../include_lib\system/malloc.h \
-  ../../../../../include_lib/system/generic/list.h \
-  ../../../../../include_lib\utils/event/event.h \
-  ../../../../../include_lib\system/includes.h \
-  ../../../../../include_lib/system/generic/includes.h \
   ../../../../../include_lib/system/generic/ascii.h \
   ../../../../../include_lib/system/generic/atomic.h \
   ../../../../../include_lib/system/generic/cpu.h \
   ../../../../../include_lib/system/generic/irq.h \
   ../../../../../include_lib/system/generic/ioctl.h \
   ../../../../../include_lib/system/generic/jiffies.h \
+  ../../../../../include_lib/system/generic/list.h \
   ../../../../../include_lib/system/generic/rect.h \
   ../../../../../include_lib/system/generic/version.h \
   ../../../../../include_lib/system/generic/lbuf.h \
@@ -57,32 +55,14 @@ objs/apps/common/ble/le_trans_data.c.o: \
   ../../../../../include_lib/system/timer.h \
   ../../../../../include_lib/system/sys_time.h \
   ../../../../../include_lib/system/wait.h \
+  ../../../../../include_lib/system/app_core.h \
+  ../../../../../include_lib\utils/event/event.h \
   ../../../../../include_lib/system/app_msg.h \
   ../../../../../include_lib/system/bank_switch.h \
   ../../../../../apps/demo/demo_edr/include\app_config.h \
-  ../../../../../include_lib\btstack/btstack_task.h \
-  ../../../../../include_lib\btstack/bluetooth.h \
-  ../../../../../include_lib/btstack/le/ble_data_types.h \
-  ../../../../../include_lib/btstack/le/ble_api.h \
+  ../../../../../include_lib\btstack/le/le_user.h \
   ../../../../../include_lib\btstack/btstack_typedef.h \
-  ../../../../../include_lib/btstack/le/le_user.h \
-  ../../../../../include_lib/btstack/le/att.h \
-  ../../../../../include_lib/btstack/le/gatt.h \
-  ../../../../../include_lib/btstack/le/sm.h \
-  ../../../../../include_lib/btstack/btstack_event.h \
-  ../../../../../include_lib/btctrler\btcontroller_modules.h \
-  ../../../../../include_lib/btctrler/hci_transport.h \
-  ../../../../../include_lib/btctrler/btcontroller_mode.h \
-  ../../../../../include_lib/btctrler/ble/hci_ll.h \
-  ../../../../../include_lib/c++/include\stdlib.h \
-  ../../../../../include_lib/btctrler/classic/hci_lmp.h \
-  ../../../../../apps/common/include\bt_common.h \
-  ../../../../../apps/common/config/include\bt_profile_cfg.h \
-  ../../../../../apps/common/ble/include\le_trans_data.h \
-  ../../../../../apps/common/ble/include\le_common.h \
-  ../../../../../include_lib\btstack/le/le_common_define.h \
+  ../../../../../include_lib\btstack/le/ble_api.h \
   ../../../../../include_lib/btstack\third_party/common/ble_user.h \
-  ../../../../../include_lib/btstack/third_party/rcsp\JL_rcsp_api.h \
-  ../../../../../include_lib/driver/device\uart.h \
-  ../../../../../include_lib/driver\device/device.h \
-  ../../../../../include_lib/driver\device/ioctl_cmds.h
+  ../../../../../apps/demo/demo_edr/APP\self_protocol.h \
+  ../../../../../apps/demo/demo_edr/APP\self_protocol_cmd.h

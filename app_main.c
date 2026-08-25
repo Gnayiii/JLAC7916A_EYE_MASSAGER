@@ -102,28 +102,33 @@ void APP_key_mode(void *priv)
     LED_switch();
 }
 
-extern uint8_t mp3_flag;
 /* 构建音频播放任务 */
 void MP3_task(void *parm)
 {
     while (1)
     {
+        uint8_t play = 0;
+        local_irq_disable(); /* 临界区：防"检查-清零"之间ISR又置位导致提示音请求丢失 */
         if (mp3_flag == 1)
         {
             mp3_flag = 0;
+            play = 1; // 为了让提示音播放在临界区外，不然会长时间关闭中断
+        }
+        local_irq_enable();
+        if (play)
+        {
             MP3_switch();
         }
         os_time_dly(100); // 1s检查一次
     }
 }
 
-extern uint8_t start_flag;
 /* 构建模式切换任务 */
 void Mode_task(void *parm)
 {
     while (1)
     {
-        if (start_flag == 1)
+        if (start_flag == 1 || mode_type == MODE_SHUTDOWN) /* 门控：关机模式也执行全关 */
         {
             Mode_switch();
         }
@@ -138,11 +143,12 @@ void app_main()
 {
     puts("------------- demo_edr app main-------------\n");
 
-    extern void bt_ble_module_init(void);
-    bt_ble_module_init();
-
-    /* 初始化按键和LED */
+    /* Initialize hardware in a safe state before Bluetooth receives commands. */
     Mode_Init();
+
+    extern void bt_ble_module_init(void);
+    /* 实际初始化整个蓝牙协议栈（EDR + BLE） */
+    bt_ble_module_init();
 
     /* 私有参数为NULL，回调函数名称，时间间隔（单位：毫秒）=1ms，优先级=1 */
     usr_timer_add(NULL, APP_key_mode, 1, 1); // 实测2ms进一次中断

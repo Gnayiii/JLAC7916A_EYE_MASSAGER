@@ -1,5 +1,5 @@
-objs/apps/demo/demo_edr/ble_trans.c.o: \
-  ../../../../../apps/demo/demo_edr/ble_trans.c \
+objs/apps/demo/demo_edr/ble/le_trans_data.c.o: \
+  ../../../../../apps/demo/demo_edr/ble/le_trans_data.c \
   ../../../../../include_lib\system/app_core.h \
   ../../../../../include_lib/system/generic/typedef.h \
   ../../../../../include_lib/driver/cpu/wl82\asm/cpu.h \
@@ -70,8 +70,6 @@ objs/apps/demo/demo_edr/ble_trans.c.o: \
   ../../../../../include_lib/btstack/le/gatt.h \
   ../../../../../include_lib/btstack/le/sm.h \
   ../../../../../include_lib/btstack/btstack_event.h \
-  ../../../../../include_lib\btstack/le/le_common_define.h \
-  ../../../../../include_lib\btctrler/btctrler_task.h \
   ../../../../../include_lib/btctrler\btcontroller_modules.h \
   ../../../../../include_lib/btctrler/hci_transport.h \
   ../../../../../include_lib/btctrler/btcontroller_mode.h \
@@ -80,66 +78,11 @@ objs/apps/demo/demo_edr/ble_trans.c.o: \
   ../../../../../include_lib/btctrler/classic/hci_lmp.h \
   ../../../../../apps/common/include\bt_common.h \
   ../../../../../apps/common/config/include\bt_profile_cfg.h \
-  ../../../../../apps/demo/demo_edr/APP/App_mode.h \
-  ../../../../../apps/demo/demo_edr/APP/../Inf/led.h \
-  ../../../../../include_lib/driver/device\gpio.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/gpio.h \
-  ../../../../../apps/demo/demo_edr/APP/../Inf/key.h \
-  ../../../../../apps/demo/demo_edr/APP/../Inf/hardware.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/pwm.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/includes.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/audio.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/ladc.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/dac.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/iis.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/plnk.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/src.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/spdif.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/adc_api.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/cache.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/dma.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/debug.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/iic.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/lock.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/sdmmc.h \
+  ../../../../../apps/demo/demo_edr/ble/le_trans_data.h \
+  ../../../../../apps/common/ble/include\le_common.h \
+  ../../../../../include_lib\btstack/le/le_common_define.h \
+  ../../../../../include_lib/btstack\third_party/common/ble_user.h \
+  ../../../../../include_lib/btstack/third_party/rcsp\JL_rcsp_api.h \
+  ../../../../../include_lib/driver/device\uart.h \
   ../../../../../include_lib/driver\device/device.h \
-  ../../../../../include_lib/driver\device/ioctl_cmds.h \
-  ../../../../../include_lib/driver/device\sdio/sdmmc.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/spiflash.h \
-  ../../../../../include_lib/driver\device/spiflash.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/startup.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/uart.h \
-  ../../../../../include_lib/driver\device/uart.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/imc.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/isc.h \
-  ../../../../../include_lib/utils\fs/fs.h \
-  ../../../../../include_lib/utils\fs/fs_file_name.h \
-  ../../../../../include_lib/utils\fs/sdfile.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/isp_dev.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/device_drive.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/isp_alg.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/rtc.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/clock.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/crc16.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/spi.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/imd.h \
-  ../../../../../include_lib/driver/device\video/fb.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/imr.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/port_waked_up.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/image_enc.h \
-  ../../../../../include_lib/driver/device\video/video.h \
-  ../../../../../include_lib/driver/device\video/video_ioctl.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/jpeg_codec.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/jpeg_encoder.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/jpeg_abr.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/imb_driver.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/uvc_device.h \
-  ../../../../../include_lib/driver/device\video/camera.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/bus_device.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/pap.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/emi.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/power_interface.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/p33.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/pwm_led.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/wdt.h \
-  ../../../../../include_lib/driver/cpu/wl82\asm/jpeg_decoder.h
+  ../../../../../include_lib/driver\device/ioctl_cmds.h
